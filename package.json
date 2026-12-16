@@ -1,0 +1,12 @@
+{
+  "name": "saurabh-portfolio",
+  "private": true,
+  "scripts": {
+    "build": "tailwindcss -i ./styles.css -o ./output.css --minify",
+    "watch": "tailwindcss -i ./styles.css -o ./output.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

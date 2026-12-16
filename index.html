@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f7f5" />
+    <meta
+      name="description"
+      content="Portfolio of Saurabh, a full-stack developer working with Angular, TypeScript, NestJS, Node.js, MongoDB and REST APIs."
+    />
+    <title>Saurabh | Full-Stack Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./output.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <nav class="page-wrap nav h-[76px] flex items-center justify-between" aria-label="Main navigation">
+        <a class="brand" href="#home" aria-label="Saurabh home"
+          >saurabh<span class="text-(--orange)">.dev</span></a
+        >
+        <div class="nav-links" id="navLinks">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="nav-actions flex items-center gap-[12px]">
+          <a class="button small" href="saurabh-full-stack.pdf" download
+            >Download CV <span aria-hidden="true">↗</span></a
+          >
+          <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="navLinks"
+          >
+            ☰
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero pt-[92px] pb-[100px] overflow-hidden" id="home">
+        <div class="page-wrap hero-grid">
+          <div class="reveal">
+            <div class="eyebrow">
+              <i></i> Available for developer opportunities
+            </div>
+            <h1>Full-Stack<br /><span class="text-(--orange)">Web Developer.</span></h1>
+            <p class="hero-copy">
+              Hi, I’m Saurabh. I build practical web applications and backend
+              services using Angular, TypeScript, NestJS and Node.js. I enjoy
+              turning requirements into reliable features, clean APIs and
+              maintainable code.
+            </p>
+            <div class="flex flex-wrap gap-[12px]">
+              <a class="button" href="#projects"
+                >Explore my work <span aria-hidden="true">↗</span></a
+              >
+              <a class="button button-outline" href="#contact">Get in touch</a>
+            </div>
+            <div class="social-links">
+              <a
+                href="https://github.com/saurabh2919"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub profile (opens in a new tab)"
+                title="GitHub"
+              >
+                <img src="./assets/bootstrap-icons/github.svg" width="22" height="22" alt="" />
+              </a>
+              <a
+                href="https://www.linkedin.com/in/saurabh-solanki-704b1724a/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile (opens in a new tab)"
+                title="LinkedIn"
+              >
+                <img src="./assets/bootstrap-icons/linkedin.svg" width="22" height="22" alt="" />
+              </a>
+            </div>
+          </div>
+          <div
+            class="hero-visual relative min-h-[420px] grid place-items-center reveal"
+            aria-label="Illustration of a code editor"
+          >
+            <div class="visual-glow"></div>
+            <div class="editor">
+              <div class="editor-bar">
+                <i class="dot"></i><i class="dot"></i><i class="dot"></i
+                ><span class="ml-auto text-[#999] text-[0.68rem]">users.controller.ts</span>
+              </div>
+              <div class="editor-content">
+                <span class="block"
+                  ><span class="ln">01</span
+                  ><span class="text-[#999]">// Building useful APIs</span></span
+                >
+                <span class="block"
+                  ><span class="ln">02</span
+                  ><span class="text-[#b14c9b]">@Controller</span>(<span class="text-[#2d8b57]"
+                    >'users'</span
+                  >)</span
+                >
+                <span class="block"
+                  ><span class="ln">03</span
+                  ><span class="text-[#b14c9b]">export class</span>
+                  <span class="text-[#2563a6]">UsersController</span> {</span
+                >
+                <span class="block"
+                  ><span class="ln mr-[2ch]">04</span><span class="text-[#b14c9b]">@Get</span>(<span
+                    class="text-[#2d8b57]"
+                    >':id'</span
+                  >)</span
+                >
+                <span class="block"
+                  ><span class="ln mr-[2ch]">05</span><span class="text-[#b14c9b]">async</span>
+                  <span class="text-[#2563a6]">findOne</span>(id: string) {</span
+                >
+                <span class="block"
+                  ><span class="ln mr-[4ch]">06</span
+                  ><span class="text-[#b14c9b]">return</span> this.usersService</span
+                >
+                <span class="block"
+                  ><span class="ln mr-[6ch]">07</span>.<span class="text-[#2563a6]">findById</span
+                  >(id);</span
+                >
+                <span class="block"><span class="ln mr-[2ch]">08</span>}</span>
+                <span class="block"><span class="ln">09</span>}</span>
+                <span class="block"
+                  ><span class="ln">10</span
+                  ><span class="text-[#999]">// Simple. Clear. Maintainable.</span></span
+                >
+              </div>
+            </div>
+            <div class="floating-tag">Building with <span>purpose.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="tech-line">
+        <div class="page-wrap tech-inner">
+          <span class="tech-caption">Technologies I work with</span>
+          <div class="tech-items">
+            <span>Angular</span><span>NestJS</span><span>TypeScript</span
+            ><span>Node.js</span><span>MongoDB</span><span>REST APIs</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="section py-[104px]" id="about">
+        <div class="page-wrap about-grid">
+          <div
+            class="profile-card reveal"
+            aria-label="Saurabh initials profile graphic"
+          >
+            <div class="initial">S<span class="text-(--orange)">.</span></div>
+            <div class="profile-caption">Software Developer · Full Stack</div>
+          </div>
+          <div class="about-copy reveal">
+            <span class="section-label">A little about me</span>
+            <h2>
+              Building features that solve
+              <span class="text-(--orange)">real problems.</span>
+            </h2>
+            <p>
+              I’m a software developer with hands-on experience contributing to
+              a multi-service chatbot automation platform. My work spans Angular
+              user and admin panels, NestJS REST APIs, MongoDB queries and
+              WhatsApp communication features.
+            </p>
+            <p>
+              I’ve worked with existing authentication guards, Redis caching and
+              RabbitMQ queues and consumers. On the frontend, I build CRUD
+              workflows, forms, validations and reusable features with Angular
+              services and RxJS.
+            </p>
+            <div class="facts grid grid-cols-[repeat(3,1fr)] gap-[12px] mt-[30px]">
+              <div class="fact">
+                <small>Primary focus</small
+                ><strong>Backend & Full Stack</strong>
+              </div>
+              <div class="fact">
+                <small>Frontend</small><strong>Angular & TypeScript</strong>
+              </div>
+              <div class="fact">
+                <small>Backend</small><strong>NestJS & Node.js</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section py-[104px] dark-section bg-(--dark) text-[#fff]" id="skills">
+        <div class="page-wrap">
+          <span class="section-label">What I work with</span>
+          <h2>Technical skills</h2>
+          <p class="section-intro">
+            Tools and technologies I’ve used in projects and day-to-day
+            development.
+          </p>
+          <div class="skills-grid grid grid-cols-[repeat(2,1fr)] gap-[14px]">
+            <article class="skill-card reveal">
+              <div class="skill-head flex items-center gap-[12px] mb-[18px]">
+                <span class="skill-icon">⌘</span>
+                <h3>Frontend</h3>
+              </div>
+              <div class="flex flex-wrap gap-[9px]">
+                <span class="chip">Angular</span
+                ><span class="chip">TypeScript</span
+                ><span class="chip">JavaScript</span
+                ><span class="chip">RxJS</span><span class="chip">HTML</span
+                ><span class="chip">CSS / SCSS</span
+                ><span class="chip">Tailwind CSS</span
+                ><span class="chip subtle">React · self-learning</span>
+              </div>
+            </article>
+            <article class="skill-card reveal">
+              <div class="skill-head flex items-center gap-[12px] mb-[18px]">
+                <span class="skill-icon">⌁</span>
+                <h3>Backend</h3>
+              </div>
+              <div class="flex flex-wrap gap-[9px]">
+                <span class="chip">Node.js</span><span class="chip">NestJS</span
+                ><span class="chip">REST APIs</span
+                ><span class="chip">Redis caching</span>
+              </div>
+            </article>
+            <article class="skill-card reveal">
+              <div class="skill-head flex items-center gap-[12px] mb-[18px]">
+                <span class="skill-icon">▤</span>
+                <h3>Database & Messaging</h3>
+              </div>
+              <div class="flex flex-wrap gap-[9px]">
+                <span class="chip">MongoDB</span
+                ><span class="chip">PostgreSQL</span
+                ><span class="chip">StarRocks</span
+                ><span class="chip">Aggregation queries</span
+                ><span class="chip">RabbitMQ</span>
+              </div>
+            </article>
+            <article class="skill-card reveal">
+              <div class="skill-head flex items-center gap-[12px] mb-[18px]">
+                <span class="skill-icon">⚙</span>
+                <h3>Tools & Integrations</h3>
+              </div>
+              <div class="flex flex-wrap gap-[9px]">
+                <span class="chip">Git & GitHub</span
+                ><span class="chip">Docker</span
+                ><span class="chip">WhatsApp / Meta APIs</span
+                ><span class="chip">AI-assisted development</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section py-[104px]" id="projects">
+        <div class="page-wrap">
+          <span class="section-label">Selected work</span>
+          <h2>Personal projects</h2>
+          <div class="projects-grid grid grid-cols-[repeat(2,1fr)] gap-[20px]">
+            <article class="project-card reveal">
+              <div class="project-art bg-(--orange) text-[#fff]">
+                <span class="project-number">01 / FULL STACK</span>
+                <span class="project-word">Outreach</span>
+              </div>
+              <div class="project-content p-[27px]">
+                <h3>Campaign management</h3>
+                <p>
+                  Outreach uses separate Angular dashboards for administrators and
+                  campaign teams. Administrators manage workspace access, while
+                  teams plan and simulate campaigns.
+                </p>
+                <ul>
+                  <li>
+                    Built tag-based audience selection and saved each campaign’s
+                    message and recipient list at launch.
+                  </li>
+                  <li>
+                    Cached frequent queries in Redis and queued audit events through
+                    RabbitMQ for storage in MongoDB.
+                  </li>
+                </ul>
+                <div class="mt-[18px] text-[#777] text-[0.76rem] leading-[1.8]">
+                  Angular · NestJS · MongoDB · Redis · RabbitMQ · Docker
+                </div>
+                <div class="mt-[18px]">
+                  <a
+                    class="text-link"
+                    href="https://github.com/saurabh2919/outreach-sphere"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="View Outreach code on GitHub (opens in a new tab)"
+                    >View code on GitHub <span aria-hidden="true">↗</span></a
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="project-card reveal">
+              <div class="project-art bg-[#202020] text-[#fff]">
+                <span class="project-number">02 / FRONTEND</span>
+                <span class="project-word">Vela</span>
+              </div>
+              <div class="project-content p-[27px]">
+                <h3>E-commerce storefront</h3>
+                <p>
+                  Vela is a React storefront that uses DummyJSON for product data
+                  and demo accounts. Shoppers can browse the catalog, manage a cart
+                  and simulate checkout.
+                </p>
+                <ul>
+                  <li>
+                    Stored search terms, filters, sort order and page numbers in the
+                    URL so shoppers can share a specific catalog view.
+                  </li>
+                  <li>
+                    Validated delivery details with Zod and saved carts and order
+                    history in browser storage.
+                  </li>
+                </ul>
+                <div class="mt-[18px] text-[#777] text-[0.76rem] leading-[1.8]">
+                  React · JavaScript · TanStack Query · Tailwind CSS · Zod
+                </div>
+                <div class="mt-[18px]">
+                  <a
+                    class="text-link"
+                    href="https://github.com/saurabh2919/react-mini-store"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="View Vela code on GitHub (opens in a new tab)"
+                    >View code on GitHub <span aria-hidden="true">↗</span></a
+                  >
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section py-[104px] bg-(--soft)" id="experience">
+        <div class="page-wrap experience-wrap">
+          <div>
+            <span class="section-label">Professional journey</span>
+            <h2>Experience</h2>
+            <p class="text-(--muted) max-w-[300px]">
+              Contributing to frontend and backend development, integrating
+              services and delivering practical product features.
+            </p>
+          </div>
+          <div class="experience-card reveal">
+            <div class="experience-meta">Professional experience</div>
+            <h3>Software Developer</h3>
+            <ul>
+              <li>
+                Developed Angular features for user and admin panels, including
+                CRUD operations, forms, validations and routing.
+              </li>
+              <li>
+                Developed REST APIs using NestJS and MongoDB, including
+                aggregation queries, while using existing authentication guards.
+              </li>
+              <li>
+                Worked with an existing Redis caching implementation and
+                RabbitMQ queues and consumers.
+              </li>
+              <li>
+                Contributed to WhatsApp communication features and custom in-app
+                chat interfaces with message-status updates.
+              </li>
+            </ul>
+            <div class="mt-[18px] text-[#777] text-[0.76rem] leading-[1.8]">
+              Angular · TypeScript · NestJS · Node.js · MongoDB · Redis ·
+              RabbitMQ
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section py-[104px] contact bg-(--dark) text-[#fff]" id="contact">
+        <div class="page-wrap contact-grid flex justify-between [align-items:end] gap-[40px]">
+          <div>
+            <span class="section-label">Get in touch</span>
+            <h2>
+              Have an opportunity in mind?
+              <span class="text-(--orange)">Let’s connect.</span>
+            </h2>
+            <p>
+              I’m open to backend and full-stack developer opportunities where I
+              can contribute, learn and build useful software.
+            </p>
+          </div>
+          <div class="contact-actions flex flex-wrap gap-[12px] shrink-0">
+            <a class="button" href="mailto:saurabhsolanki2919@gmail.com">Email me ↗</a>
+            <a class="button button-outline" href="saurabh-full-stack.pdf" download
+              >Download CV ↓</a
+            >
+            <a class="button button-outline flex-none! w-[46px] p-[0px]! min-h-[46px]" href="tel:+919328990621" aria-label="Call Saurabh">
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                <path d="M3 3h5l2 5-3 3a17 17 0 0 0 6 6l3-3 5 2v5C11 22 2 13 3 3Z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="page-wrap flex justify-between gap-[20px] flex-wrap">
+        <p>© 2026 <strong class="text-[#fff]">Saurabh</strong>. All rights reserved.</p>
+        <p>Designed & built with HTML, CSS and JavaScript.</p>
+      </div>
+    </footer>
+
+    <script>
+      const menuToggle = document.getElementById("menuToggle");
+      const navLinks = document.getElementById("navLinks");
+      menuToggle.addEventListener("click", () => {
+        const isOpen = navLinks.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.setAttribute(
+          "aria-label",
+          isOpen ? "Close navigation menu" : "Open navigation menu",
+        );
+        menuToggle.textContent = isOpen ? "×" : "☰";
+      });
+      navLinks.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navLinks.classList.remove("open");
+          menuToggle.setAttribute("aria-expanded", "false");
+          menuToggle.setAttribute("aria-label", "Open navigation menu");
+          menuToggle.textContent = "☰";
+        });
+      });
+      const revealItems = document.querySelectorAll(".reveal");
+      if (
+        "IntersectionObserver" in window &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 },
+        );
+        revealItems.forEach((item) => observer.observe(item));
+      } else {
+        revealItems.forEach((item) => item.classList.add("is-visible"));
+      }
+    </script>
+  </body>
+</html>
