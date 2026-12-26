@@ -415,7 +415,55 @@ h2 {
   color: #aaa;
   border-style: dashed;
 }
+.project-carousel {
+  position: relative;
+}
+.project-controls:not([hidden]) {
+  position: absolute;
+  z-index: 1;
+  inset-inline: -22px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.project-controls button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  pointer-events: auto;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 12%);
+  cursor: pointer;
+}
+.project-controls button:enabled:hover {
+  border-color: var(--orange);
+}
+.project-controls button:disabled {
+  color: #aaa;
+  background: var(--soft);
+  box-shadow: none;
+  cursor: default;
+}
+.projects-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 40px) / 3);
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-block: 6px 14px;
+  margin-block: -6px -14px;
+}
 .project-card {
+  scroll-snap-align: start;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 14px;
@@ -427,11 +475,6 @@ h2 {
 .project-card:hover {
   transform: translateY(-5px);
   box-shadow: var(--shadow);
-}
-.project-card.featured {
-  grid-column: 1/-1;
-  display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
 }
 .project-art {
   min-height: 210px;
@@ -567,24 +610,37 @@ footer {
   font-size: 0.8rem;
 }
 .reveal {
-  opacity: 0;
-  transform: translateY(18px);
   transition:
     opacity 0.6s ease,
     transform 0.6s ease;
 }
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
+.reveal-pending {
+  opacity: 0;
+  transform: translateY(18px);
 }
-/* Hero animation stagger */
-.hero .hero-visual {
-  transition-delay: 0.15s;
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-grid > * {
+    animation: hero-enter 0.6s ease backwards;
+  }
+  .hero-grid > .hero-visual {
+    animation-delay: 0.15s;
+  }
 }
 :focus-visible {
   outline: 3px solid var(--orange);
   outline-offset: 4px;
   border-radius: 4px;
+}
+@media (max-width: 1024px) {
+  .projects-grid {
+    grid-auto-columns: calc((100% - 20px) / 2);
+  }
 }
 @media (max-width: 850px) {
   .hero-grid {
@@ -607,21 +663,24 @@ footer {
     flex-direction: column;
   }
 }
-@media (max-width: 680px) {
-  .page-wrap {
-    width: min(100% - 36px, var(--max));
+@media (max-width: 768px) {
+  .nav:not(.menu-ready) {
+    height: auto;
+    flex-wrap: wrap;
   }
-  .section {
-    padding: 76px 0;
+  .nav:not(.menu-ready) .nav-links {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 0 14px;
   }
   .nav {
     height: 68px;
   }
-  .menu-toggle {
+  .menu-ready .menu-toggle {
     display: inline-grid;
     place-items: center;
   }
-  .nav-links {
+  .menu-ready .nav-links {
     display: none;
     position: absolute;
     top: 68px;
@@ -634,7 +693,7 @@ footer {
     background: var(--bg);
     border-bottom: 1px solid var(--line);
   }
-  .nav-links.open {
+  .menu-ready .nav-links.open {
     display: flex;
   }
   .nav-links a {
@@ -642,6 +701,14 @@ footer {
   }
   .nav-actions .button {
     display: none;
+  }
+}
+@media (max-width: 680px) {
+  .page-wrap {
+    width: min(100% - 36px, var(--max));
+  }
+  .section {
+    padding: 76px 0;
   }
   .hero {
     padding: 70px 0 76px;
@@ -684,13 +751,15 @@ footer {
   .facts {
     grid-template-columns: 1fr;
   }
-  .skills-grid,
-  .projects-grid {
+  .skills-grid {
     grid-template-columns: 1fr;
   }
-  .project-card.featured {
-    grid-column: auto;
-    grid-template-columns: 1fr;
+  .project-carousel {
+    margin-inline: 10px;
+  }
+  .projects-grid {
+    grid-auto-columns: 100%;
+    gap: 14px;
   }
   .project-art {
     min-height: 175px;
@@ -703,7 +772,8 @@ footer {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html,
+  .projects-grid {
     scroll-behavior: auto;
   }
   *,
